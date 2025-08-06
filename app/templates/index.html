@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- Hero Section -->
+<section id="heroSection" class="py-5 bg-white text-center">
+  <div class="container">
+    <h1 class="display-4 fw-bold" style="color: #F5A623;">Simplify Your Career Journey</h1>
+    <p class="lead" style="color: #333;">Extract and edit your details effortlessly</p>
+    <a href="#input-section" class="btn btn-lg" style="background-color: #F5A623; color: #fff; font-weight: 700;">Try It Now</a>
+  </div>
+</section>
+
+<!-- Review Area (Middle Section) -->
+<section id="review-area" class="py-5" style="background-color: #F8F9FA; display: none;">
+  <div class="container">
+    <h2 class="mb-4" style="color: #00AEEF;">Review & Edit Extracted Data</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            Personal Information
+          </div>
+          <div class="card-body" id="personal-info-plain">
+            <!-- Dynamic content will be inserted here -->
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            Work Experience
+          </div>
+          <div class="card-body" id="work-experience-json" style="font-family:monospace; font-size:1rem; white-space:pre-wrap;">
+            <!-- Dynamic content will be inserted here -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header">
+            Education
+          </div>
+          <div class="card-body" id="education-json" style="font-family:monospace; font-size:1rem; white-space:pre-wrap;">
+            <!-- Dynamic content will be inserted here -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="feedback" class="mt-3"></div>
+  </div>
+</section>
+
+<!-- Input Section (Bottom Section) -->
+<section id="input-section" class="py-5 bg-white border-top position-relative" style="z-index:2;">
+  <div class="container">
+    <form id="input-bar-form" enctype="multipart/form-data">
+      <div class="input-bar">
+        <button type="button" id="file-upload-btn" class="input-bar-icon" data-bs-toggle="tooltip" title="Upload Resume">
+          <i class="bi bi-file-earmark-arrow-up"></i>
+        </button>
+        <input type="file" id="file-upload" name="file" accept=".pdf,.docx,.jpg,.jpeg,.png,.bmp" style="display:none;">
+        <input type="text" id="text-input" name="text" class="form-control" placeholder="Paste resume text, or upload a file, or record audio...">
+        <button type="button" id="record-audio-btn" class="input-bar-icon" data-bs-toggle="tooltip" title="Record Audio">
+          <span id="mic-anim">
+            <i class="bi bi-mic"></i>
+          </span>
+        </button>
+        <input type="file" id="audio-upload" name="audio" accept="audio/*" style="display:none;">
+        <button type="submit" id="extract-btn" class="btn btn-primary">Extract</button>
+      </div>
+      <div id="input-feedback" class="text-center mt-2"></div>
+    </form>
+  </div>
+</section>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" aria-labelledby="loadingModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="loadingModalLabel">Processing...</h5>
+      </div>
+      <div class="modal-body text-center">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2" id="loading-status"></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
