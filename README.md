@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/project-mark.svg" alt="GoCrackIT Information Extraction project mark" width="112">
+  <img src="docs/readme/project-art.webp" alt="Tool extracting structured fields from a document and audio strip" width="220">
 </p>
 
 <h1 align="center">GoCrackIT Information Extraction</h1>
